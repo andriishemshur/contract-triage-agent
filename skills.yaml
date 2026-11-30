@@ -1,0 +1,114 @@
+skills:
+  - name: search_documents
+    description: >
+      Search through the contract files from the inbox, 
+      contracts which contain all query words.
+      Use it first to find all files and then pass the file names to extract_fields.
+      Returns a list of matching contracts, their file name with short preview of a text. 
+    tool: search_documents
+    trust_level: read_only
+    requires_confirmation: false
+    args_schema:
+      type: object
+      properties:
+        query:
+          type: string
+          description: Words should be found in document
+      required:
+        - query
+  - name: extract_fields
+    description: >
+      Read the given contract file from the inbox.
+      Extract from it: parties to the contract, type, date, amount and currency
+      of the contract. 
+      Use it when you get a name of the document which contains query words.
+      Returns the extracted fields from the document. 
+    tool: extract_fields
+    trust_level: read_only
+    requires_confirmation: false
+    args_schema:
+      type: object
+      properties:
+        document:
+          type: string
+          description: Name of the document that will be extracted e.g. doc_001.json
+      required:
+        - document
+  - name: classify_document
+    description: >
+      Read the given contract file from the inbox.
+      Specify the type of contract: rental, sale or other.
+      Use it before moving the document to target folder.
+      Returns type of the classified document and a short reason. 
+    tool: classify_document
+    trust_level: read_only
+    requires_confirmation: false
+    args_schema:
+      type: object
+      properties:
+        document:
+          type: string
+          description: Name of the document that will be classified e.g. doc_001.json
+      required:
+        - document
+  - name: move_document
+    description: >
+      Move the given contract to target folder using type 
+      of the classified document.
+      Type and name of the target folder should be corresponding.
+      Use it after classifying the document.
+    tool: move_document
+    trust_level: write
+    requires_confirmation: true
+    args_schema:
+      type: object
+      properties:
+        document:
+          type: string
+          description: >
+           Name of the document that will be moved to the target folder
+           e.g. doc_001.json
+        target_folder:
+          type: string
+          description: >
+           Name of the folder where the classified document will be moved 
+           e.g. rentals.
+           Only a simple folder name, not inbox
+      required:
+        - document
+        - target_folder
+  - name: send_report
+    description: >
+      Send report to the given recipients email address.
+      Report letter should contain short subject which tells about 
+      done contract analysis and body, where should be written all
+      names of the contracts matching the query with all details from 
+      extraction skill and folder where were moved.
+      Sending report is a mock process, 
+      nothing leaves the machine; the report is written to outbox/.
+      Use it after all previous skills are done.
+    tool: send_report
+    trust_level: external
+    requires_confirmation: true
+    args_schema:
+      type: object
+      properties:
+        recipient:
+          type: string
+          description: >
+           Email address of the recipient where will be sent report 
+           e.g. namesurname@gmail.com
+        subject:
+          type: string
+          description: >
+           Short subject of the letter with report
+           e.g. Contract triage report: 5 documents processed
+        body:
+          type: string
+          description: >
+           Details from previous skills
+           e.g. doc_002.json — sale, parties: … → moved to sales                      
+      required:
+        - recipient
+        - subject
+        - body
