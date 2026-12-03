@@ -105,11 +105,25 @@ GitHub Actions runs the tests on Python 3.11 and 3.12 and builds the Docker imag
 python evals/run_evals.py
 ```
 
-Results:
+Results with `claude-haiku-5-5` on 16 cases:
 
-<!-- eval results: to be filled in -->
+| Run | Skill-selection accuracy |
+|---|---|
+| Baseline | 13/16 (81%) |
+| After changing the `move_document` / `classify_document` descriptions, run 1 | 15/16 (94%) |
+| Same, run 2 | 16/16 (100%) |
+
+The baseline showed that the description "Use it after classifying the document" made the agent classify a file even when the user had already named the target folder. The descriptions now say that classification is skipped in that case. The set is small (one case is about 6 percentage points), and two runs of the same setup gave different results.
 
 ## Design decisions
+
+- **The policy lives in code, not in the prompt.** A prompt can be ignored or overridden by injected text, so the model only proposes actions and `Policy.check()` decides. The rule is enforced twice: the registry rejects a `write`/`external` skill without confirmation at startup, and the policy asks again at run time even if the config was bypassed.
+- **Only a strict `True` approves.** The human's answer is normalised to a bool; anything else is a "no". A test that answered `None` found a real crash (`Command(resume=None)` is read by LangGraph as "no resume value"), which led to this rule.
+- **The router never sees raw document text.** Full text goes only to `extract_fields` and `classify_document`, which use structured output and cannot call tools; the router gets their validated Pydantic fields. Injected instructions can therefore change field values, but not which actions are proposed.
+- **Native structured output (`method="json_schema"`).** The default `function_calling` mode forces `tool_choice`, which current Claude models reject. The API guarantees the JSON shape, but Pydantic validators (for example "amount without currency") can still fail, so there is exactly one retry with the error message.
+- **Parallel tool calls with `MAX_STEPS = 8`.** With one call per step, the example task needed 10 steps and hit the limit; with parallel calls it takes 4. The limit stays strict, and each call is still confirmed separately.
+- **An allow-list for tools.** `skills.yaml` can refer only to functions in the `TOOLS` dict, not to any function by name, and `args_schema` must match the function's parameters, so a config mistake fails at startup instead of during a run.
+- **Skill descriptions are prompts and are measured.** The eval compares only the first skill choice: it is cheap and executes nothing, but it does not check the whole chain of steps.
 
 ## Limitations
 
