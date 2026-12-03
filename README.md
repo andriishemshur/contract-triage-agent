@@ -136,6 +136,4 @@ The baseline showed that the description "Use it after classifying the document"
 - **Small synthetic data and eval set.** The data is 14 documents and the eval set has 16 cases. The eval measures only the first skill choice, and model outputs vary between runs.
 - **No undo.** There is no undo for moves, no log rotation, and no authentication; it is a single-user CLI.
 
----
 
-Built with AI-assisted development (Claude Code). I wrote the skill definitions, test cases and eval set myself.
