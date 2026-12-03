@@ -6,7 +6,7 @@ from functools import lru_cache
 from dotenv import load_dotenv
 from langchain_anthropic import ChatAnthropic
 
-DEFAULT_MODEL = "claude-opus-5-5"
+DEFAULT_MODEL = "claude-haiku-5-5"  # the model the evals were run on
 
 
 @lru_cache(maxsize=1)

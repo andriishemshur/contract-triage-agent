@@ -67,7 +67,7 @@ cp .env.example .env   # put your ANTHROPIC_API_KEY into .env
 python -m triage "Move Alfa's rental contracts to the rentals folder"
 ```
 
-The default model is `claude-opus-5-5`; set `TRIAGE_MODEL` in `.env` to use another one. Use `--skills path/to/skills.yaml` to load a different skill library.
+The default model is `claude-haiku-5-5`, the one the evals were run on; set `TRIAGE_MODEL` in `.env` to use another one (for example `claude-opus-5-5`). Use `--skills path/to/skills.yaml` to load a different skill library.
 
 ### Docker
 
@@ -132,6 +132,7 @@ The baseline showed that the description "Use it after classifying the document"
 - **Injection is mitigated, not solved.** Text inside a document can still influence the values `extract_fields` returns (for example a wrong amount); only actions are guarded by the policy.
 - **The final answer is not validated.** The model's closing summary is free text; in one manual run it miscounted the documents shown in its own table.
 - **State lives in memory.** The LangGraph checkpointer is in-memory, so a run cannot be resumed after the process exits.
+- **API errors are not caught or logged.** Only skill errors and invalid arguments are returned to the model; a failed model call (network, rate limit) crashes the run with a traceback, and nothing about it is written to `logs/run.jsonl`.
 - **`send_report` is a mock.** It writes JSON to `outbox/` and sends nothing.
 - **Small synthetic data and eval set.** The data is 14 documents and the eval set has 16 cases. The eval measures only the first skill choice, and model outputs vary between runs.
 - **No undo.** There is no undo for moves, no log rotation, and no authentication; it is a single-user CLI.
