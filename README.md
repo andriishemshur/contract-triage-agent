@@ -136,6 +136,9 @@ The baseline showed that the description "Use it after classifying the document"
 - **Small synthetic data and eval set.** The data is 14 documents and the eval set has 16 cases. The eval measures only the first skill choice, and model outputs vary between runs.
 - **No undo.** There is no undo for moves, no log rotation, and no authentication; it is a single-user CLI.
 
----
+## Authorship
 
-Built with AI-assisted development (Claude Code). I wrote the skill definitions, test cases and eval set myself.
+Built with AI-assisted development (Claude Code).
+
+- **Me:** the project spec (trust levels, policy rules, safety requirements, test plan, stages), design decisions during the build (fail on contradictory skill config, `MAX_STEPS = 8`, one confirmation per call, parallel tool calls), the skill definitions (`skills.yaml`), the test cases in `tests/test_policy.py` (one of them found a real crash in the resume path), the eval set and the skill-description experiment (81% → 94–100%).
+- **Claude Code:** most of the Python implementation, test fixtures, Dockerfile, CI and the README text, written to my spec and reviewed stage by stage.
