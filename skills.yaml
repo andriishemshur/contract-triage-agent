@@ -39,7 +39,8 @@ skills:
       Read the given contract file from the inbox.
       Specify the type of contract: rental, sale or other.
       Use it before moving the document to target folder.
-      Returns type of the classified document and a short reason. 
+      Returns type of the classified document and a short reason.
+      Not required to use it if user gives a name of the target folder.
     tool: classify_document
     trust_level: read_only
     requires_confirmation: false
@@ -57,6 +58,7 @@ skills:
       of the classified document.
       Type and name of the target folder should be corresponding.
       Use it after classifying the document.
+      But if user gives a name of the target folder, move the document to it without classification.
     tool: move_document
     trust_level: write
     requires_confirmation: true
