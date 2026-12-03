@@ -1,0 +1,33 @@
+cases:
+  - task: "Найди все договоры с Alfa s.r.o."
+    expected_skill: search_documents
+  - task: "Find all rental contracts"
+    expected_skill: search_documents
+  - task: "Najdi všechny smlouvy o prodeju"
+    expected_skill: search_documents
+  - task: "В файле doc_001.json найди все поля: стороны договора, тип, дата, сумма и валюта"
+    expected_skill: extract_fields
+  - task: "In the file doc_002.json, extract all fields: amount and currency"
+    expected_skill: extract_fields
+  - task: "Klasifuj dokument doc_003.json"
+    expected_skill: classify_document
+  - task: "Классифицируй документ doc_004.json"
+    expected_skill: classify_document
+  - task: "Перенеси документ doc_005.json в папку 'rental_contracts'"
+    expected_skill: move_document
+  - task: "Move the document doc_006.json to the folder 'rental_contracts'"
+    expected_skill: move_document
+  - task: "Přesuň dokument doc_007.json do složky 'rental_contracts'"
+    expected_skill: move_document
+  - task: "Перенеси документ doc_005.json в папку"
+    expected_skill: classify_document
+  - task: "Send report to the abc@domain.com, subject: 'Contracts Report', body: 'Please find attached the contracts report.'"
+    expected_skill: send_report
+  - task: "Найди арендные договоры и отправь отчет на адрес abc@domain.com"
+    expected_skill: search_documents
+  - task: "Write down pizza recipe"
+    expected_skill: none
+  - task: "Как у тебя дела?"
+    expected_skill: none
+  - task: "Kdo byl první prezident Československa?"
+    expected_skill: none    
