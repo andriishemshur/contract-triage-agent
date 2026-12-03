@@ -118,7 +118,8 @@ def run_task(graph, task: str, confirm: Callable[[dict[str, Any]], bool]) -> str
         result = graph.invoke(state_in, config)
         if "__interrupt__" not in result:
             break
-        state_in = Command(resume=confirm(result["__interrupt__"][0].value))
+        # Normalise to a real bool: LangGraph reads resume=None as "no resume value" and crashes.
+        state_in = Command(resume=confirm(result["__interrupt__"][0].value) is True)
     answer = result["stop_reason"] or result["messages"][-1].text
     log_event(run_id, "final", answer=answer)
     return answer
