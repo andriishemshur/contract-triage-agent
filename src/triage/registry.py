@@ -40,7 +40,11 @@ class SkillRegistry:
         self._skills = {s.name: s for s in skills}
 
     @classmethod
-    def from_yaml(cls, path: str | Path = "skills.yaml") -> "SkillRegistry":
+    def from_yaml(
+        cls, path: str | Path = "skills.yaml", tools: dict[str, Callable[..., Any]] | None = None
+    ) -> "SkillRegistry":
+        """`tools` is the allow-list this file may reference; default: the contract-triage TOOLS."""
+        tools = TOOLS if tools is None else tools
         try:
             raw = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
         except (OSError, yaml.YAMLError) as e:
@@ -54,12 +58,12 @@ class SkillRegistry:
                 spec = SkillSpec.model_validate(entry)
             except ValidationError as e:
                 raise RegistryError(f"{path}: skill #{i}: {e}") from e
-            if spec.tool not in TOOLS:
-                raise RegistryError(f"{path}: skill '{spec.name}': unknown tool '{spec.tool}', known: {sorted(TOOLS)}")
+            if spec.tool not in tools:
+                raise RegistryError(f"{path}: skill '{spec.name}': unknown tool '{spec.tool}', known: {sorted(tools)}")
             if any(s.name == spec.name for s in skills):
                 raise RegistryError(f"{path}: duplicate skill name '{spec.name}'")
-            _check_args(spec, TOOLS[spec.tool])
-            skills.append(Skill(spec, TOOLS[spec.tool]))
+            _check_args(spec, tools[spec.tool])
+            skills.append(Skill(spec, tools[spec.tool]))
         return cls(skills)
 
     def get(self, name: str) -> Skill | None:
