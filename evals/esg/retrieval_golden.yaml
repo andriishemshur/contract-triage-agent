@@ -1,0 +1,36 @@
+# Retrieval golden set: questions + the PDF pages where the answer is.
+# Write it BY HAND, looking at the PDFs, BEFORE running any search over them —
+# otherwise the "correct" pages drift towards whatever the system returned.
+#
+# Fields (one entry per question):
+#   id          unique, e.g. orsted_01
+#   report      an id from data/esg/reports.yaml
+#   question    English, phrased like a user would ask it
+#   gold_pages  PHYSICAL PDF pages (1 = first page of the file) that contain the answer;
+#               a retrieved chunk counts as relevant if its page is in this list.
+#               Several pages are fine (the same number in a table and in the text).
+#               Empty list [] only for unanswerable questions.
+#   answerable  false = the report does not contain the answer (tests "not found")
+#   answer      optional: the value as printed, for the later answer/extraction evals
+#
+# Target: 30 questions = 6 per report. Mix per report, roughly:
+#   3 table numbers (Scope 1 / Scope 2 location- vs market-based / Scope 3 / energy / renewables share)
+#   1 target (reduction %, base year, target year)
+#   1 text question (method, consolidation approach, what is excluded)
+#   1 unanswerable (plausible, but not in that report)
+#
+# Examples (commented out; the first one was checked on p. 78 of orsted_2025.pdf):
+#
+#  - id: orsted_01
+#    report: orsted_2025
+#    question: What were Ørsted's gross scope 1 GHG emissions in 2025?
+#    gold_pages: [78]
+#    answerable: true
+#    answer: 184,732 tCO2e
+#
+#  - id: orsted_06
+#    report: orsted_2025
+#    question: How many tonnes of CO2e did Ørsted's data centers emit in 2025?
+#    gold_pages: []
+#    answerable: false
+questions: []
