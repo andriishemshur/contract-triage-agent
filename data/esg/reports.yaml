@@ -1,0 +1,57 @@
+# FY2025 reports with an ESRS sustainability statement (ESRS E1 = climate change).
+# PDFs are NOT committed: scripts/fetch_reports.py downloads them into data/esg/pdfs/<id>.pdf.
+# sha256 is pinned after the first download, so every later run uses exactly the same file.
+#
+# CANDIDATES (6) — pick 5 and delete the rest. Status as of 2026-12-11:
+# each URL answered HTTP 200 with application/pdf to a HEAD request; contents not yet opened.
+reports:
+  - id: sap_2025
+    company: SAP SE
+    sector: tech
+    country: DE
+    # The official copy (sap.com/investor) returns 403 to scripts. This URL is a mirror
+    # on the Bundestag lobby register. Either download it by hand from sap.com/investor
+    # and put it at data/esg/pdfs/sap_2025.pdf, or use the mirror and check it against the official file.
+    url: https://www.lobbyregister.bundestag.de/media/d4/85/879601/SAP-Integrated-Report-2025.pdf
+    sha256: null
+    notes: Integrated Report 2025; includes a Group Sustainability Statement (ESRS, 2nd year), BDO limited assurance
+
+  - id: orsted_2025
+    company: Ørsted A/S
+    sector: energy
+    country: DK
+    url: https://cdn.orsted.com/-/media/annual-2025/annual-report-2025.pdf
+    sha256: null
+    notes: Annual Report 2025; sustainability statements reported to start at p. 55 (to be checked in the PDF)
+
+  - id: cez_2025
+    company: ČEZ, a. s.
+    sector: energy
+    country: CZ
+    url: https://www.cez.cz/webpublic/file/edee/esg/documents/anual-reports/cez_en_vfz_2025.pdf
+    sha256: null
+    notes: Annual Financial Report 2025. ESRS statement was integrated here for FY2024; for FY2025 not yet confirmed — check the TOC
+
+  - id: heidelberg_2025
+    company: Heidelberg Materials AG
+    sector: industry
+    country: DE
+    url: https://www.heidelbergmaterials.com/system/files/2026-03/HM_ASR25_en.pdf
+    sha256: null
+    notes: Annual and Sustainability Report 2025; first voluntary full CSRD/ESRS report; cement = high Scope 1
+
+  - id: ing_2025
+    company: ING Groep N.V.
+    sector: finance
+    country: NL
+    url: https://ing.com/binaries/content/assets/documents/annual-reports/2025-ing-groep-nv-annual-report.pdf
+    sha256: null
+    notes: Annual Report 2025 (~20 MB); sustainability statement reported at pp. 91-147; Scope 3 cat. 15 (financed emissions)
+
+  - id: erste_2025
+    company: Erste Group Bank AG
+    sector: finance
+    country: AT
+    url: https://cdn.erstegroup.com/content/dam/at/eh/www_erstegroup_com/en/Investor_Relations/onlinear2025/ar25reports/AR2025_FINAL_en.pdf
+    sha256: null
+    notes: Annual Report 2025; contains a "Sustainability statement" section; parent of Česká spořitelna
