@@ -46,12 +46,18 @@ def router_llm(registry: SkillRegistry, model: BaseChatModel | None = None):
     return (model or get_model()).bind_tools([s.as_tool() for s in registry])
 
 
-def route(llm, messages: list[AnyMessage]) -> AIMessage:
+def route(llm, messages: list[AnyMessage], prompt: str = ROUTER_PROMPT) -> AIMessage:
     """One router decision: system prompt + conversation so far."""
-    return llm.invoke([SystemMessage(ROUTER_PROMPT), *messages])
+    return llm.invoke([SystemMessage(prompt), *messages])
 
 
-def build_graph(registry: SkillRegistry, model: BaseChatModel | None = None, policy: Policy | None = None):
+def build_graph(
+    registry: SkillRegistry,
+    model: BaseChatModel | None = None,
+    policy: Policy | None = None,
+    prompt: str = ROUTER_PROMPT,
+):
+    """Domain-agnostic: a domain supplies its own registry (skills + tools) and router prompt."""
     policy = policy or Policy()
     llm = router_llm(registry, model)
 
@@ -60,7 +66,7 @@ def build_graph(registry: SkillRegistry, model: BaseChatModel | None = None, pol
             reason = f"Stopped: step limit of {MAX_STEPS} reached before the task was finished."
             log_event(state["run_id"], "stop", reason=reason)
             return {"stop_reason": reason}
-        ai = route(llm, state["messages"])
+        ai = route(llm, state["messages"], prompt)
         calls = [{"skill": c["name"], "args": c["args"]} for c in ai.tool_calls]
         log_event(state["run_id"], "route", step=state["steps"] + 1, tool_calls=calls, text=ai.text)
         return {"messages": [ai], "steps": state["steps"] + 1}
