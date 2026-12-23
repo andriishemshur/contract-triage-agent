@@ -152,7 +152,7 @@ The test that runs all three search modes against Chroma is skipped unless the `
 - **Prompt injection is reduced, not solved.** Text in a document can still influence extracted values or an answer; only actions are guarded.
 - **Contract search is keyword-only** and does not see files that were already moved.
 - **One confirmation per call:** moving ten files means ten questions, and there is no undo.
-- **Failed model calls are not handled.** A network or rate-limit error ends the run with a traceback.
+- **Most failed model calls are not handled.** A missing or invalid API key gives a short message, but a network or rate-limit error ends the run with a traceback.
 - **Runs cannot be resumed** after the process exits, because state is kept in memory.
 
 ## What's next
