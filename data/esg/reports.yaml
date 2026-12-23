@@ -1,0 +1,70 @@
+# FY2025 reports with an ESRS sustainability statement (ESRS E1 = climate change).
+# PDFs are NOT committed: scripts/fetch_reports.py downloads them into data/esg/pdfs/<id>.pdf.
+# sha256 is pinned after the first download, so every later run uses exactly the same file.
+#
+# Checked on 2026-12-11: all downloaded, hashes pinned. Page numbers below are PHYSICAL PDF pages
+# (1 = first page of the file), not the printed labels; ČEZ prints labels 9 lower.
+# pages, e1_pages, ghg_table_page and notes are for readers, not used by code; the page ranges are approximate.
+# section_pattern: regex for the running header that names the section (optional; default: PDF bookmarks).
+reports:
+  - id: sap_2025
+    company: SAP SE
+    sector: tech
+    country: DE
+    # The official copy (sap.com/investor) returns 403 to scripts. This URL is a mirror
+    # on the Bundestag lobby register. Either download it by hand from sap.com/investor
+    # and put it at data/esg/pdfs/sap_2025.pdf, or use the mirror and check it against the official file.
+    url: https://www.lobbyregister.bundestag.de/media/d4/85/879601/SAP-Integrated-Report-2025.pdf
+    sha256: cc295a7eb53f3f81e45ecf482c95f158530fbb893d59291d44335a6bcf44377a
+    pages: 327
+    e1_pages: [130, 145]
+    ghg_table_page: 141
+    notes: "Integrated Report 2025; Group Sustainability Statement from p. 99, Climate Change p. 130; BDO limited assurance. Mirror copy: compare with sap.com/investor"
+
+  - id: orsted_2025
+    company: Ørsted A/S
+    sector: energy
+    country: DK
+    url: https://cdn.orsted.com/-/media/annual-2025/annual-report-2025.pdf
+    sha256: b45e5c2c12ec7d5942179e32535d0046f6e5c214ee9085525ca361a28e8b35ab
+    pages: 218
+    e1_pages: [69, 84]
+    ghg_table_page: 78
+    section_pattern: '^\d+ Annual Report 2025 (.+) \S*rsted$'
+    notes: "Annual Report 2025; E1-4 targets pp. 75-76, E1-5 energy pp. 77/82, E1-6 GHG pp. 78-79 (per its own ESRS index)"
+
+  - id: cez_2025
+    company: ČEZ, a. s.
+    sector: energy
+    country: CZ
+    url: https://www.cez.cz/webpublic/file/edee/esg/documents/anual-reports/cez_en_vfz_2025.pdf
+    sha256: f369d9632fe86b96e9bbf358891bd9011039948611d0cf2bd17957aab508fc16
+    pages: 464
+    e1_pages: [354, 362]
+    ghg_table_page: 359
+    section_pattern: '^CEZ Group / (.+)$'
+    notes: "Annual Financial Report 2025; ESRS statement confirmed (ESRS index p. 425 lists E1-5/E1-6); Climate Change ch. 7.2 p. 354, GHG 7.2.4 p. 359"
+
+  - id: heidelberg_2025
+    company: Heidelberg Materials AG
+    sector: industry
+    country: DE
+    url: https://www.heidelbergmaterials.com/system/files/2026-03/HM_ASR25_en.pdf
+    sha256: 3dc68306b21b70f10d30a18b844de724cbdf97fce9f36a6ef497b1f1d67ac624
+    pages: 351
+    e1_pages: [99, 122]
+    ghg_table_page: 115
+    section_pattern: '^(.+) Heidelberg Materials 2025 \d+$'
+    notes: "Annual and Sustainability Report 2025; first voluntary full CSRD/ESRS report; GHG metrics pp. 115-120, energy p. 122; cement = high Scope 1"
+
+  - id: erste_2025
+    company: Erste Group Bank AG
+    sector: finance
+    country: AT
+    url: https://cdn.erstegroup.com/content/dam/at/eh/www_erstegroup_com/en/Investor_Relations/onlinear2025/ar25reports/AR2025_FINAL_en.pdf
+    sha256: 2f226f26c3d315d2b17a63947c5591f8976e2d6fd2dcb2e8199a0921fc874263
+    pages: 430
+    e1_pages: [162, 189]
+    ghg_table_page: 187
+    section_pattern: '^([ESG]\d-\d+ – .+)$'
+    notes: "Annual Report 2025; Climate change p. 162, E1-6 table p. 187, energy pp. 185-186; parent of Česká spořitelna"

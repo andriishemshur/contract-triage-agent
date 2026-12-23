@@ -4,7 +4,7 @@ import json
 import re
 import unicodedata
 from collections.abc import Callable
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, TypeVar
 
@@ -59,12 +59,12 @@ def _read_text(document: str) -> str:
     return "\n\n".join(page["text"] for page in data["pages"])
 
 
-def _ask_structured(schema: type[M], instruction: str, document: str) -> M:
+def _ask_structured(schema: type[M], instruction: str, text: str, system: str = SYSTEM_PROMPT) -> M:
     """Call the LLM with structured output; on an invalid answer retry exactly once."""
     model = get_model().with_structured_output(schema, method="json_schema")
     messages: list[tuple[str, str]] = [
-        ("system", SYSTEM_PROMPT),
-        ("user", f"{instruction}\n\n<document>\n{_read_text(document)}\n</document>"),
+        ("system", system),
+        ("user", f"{instruction}\n\n<document>\n{text}\n</document>"),
     ]
     try:
         return model.invoke(messages)
@@ -92,7 +92,7 @@ def search_documents(query: str) -> list[dict[str, str]]:
 
 @validate_call
 def extract_fields(document: str) -> dict[str, Any]:
-    fields = _ask_structured(ContractFields, "Extract the contract fields.", document)
+    fields = _ask_structured(ContractFields, "Extract the contract fields.", _read_text(document))
     return fields.model_dump(mode="json")
 
 
@@ -102,7 +102,7 @@ def classify_document(document: str) -> dict[str, Any]:
         Classification,
         "Classify the contract: rental (nájem, podnájem, incl. movable things), "
         "sale (kupní smlouva), or other.",
-        document,
+        _read_text(document),
     )
     return {"document": document, **result.model_dump()}
 
@@ -127,7 +127,7 @@ def send_report(recipient: str, subject: str, body: str) -> dict[str, str]:
     if not EMAIL.fullmatch(recipient):
         raise SkillError(f"invalid recipient '{recipient}'")
     OUTBOX_DIR.mkdir(exist_ok=True)
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
     path = OUTBOX_DIR / f"report_{stamp}.json"
     path.write_text(
         json.dumps({"to": recipient, "subject": subject, "body": body}, ensure_ascii=False, indent=2),
@@ -136,7 +136,18 @@ def send_report(recipient: str, subject: str, body: str) -> dict[str, str]:
     return {"status": "written to outbox (mock, not sent)", "file": str(path)}
 
 
+@validate_call
+def answer_from_reports(question: str) -> dict[str, Any]:
+    """Answer from the indexed ESG reports with [company, page] citations, or say it is not there."""
+    from triage.rag import ask_reports  # imported here: rag.py uses helpers from this module
+
+    if not question.strip():
+        raise SkillError("question is empty")
+    result = ask_reports(question)
+    return {"found": result.found, "answer": result.answer, "citations": [str(c) for c in result.citations]}
+
+
 TOOLS: dict[str, Callable[..., Any]] = {
     f.__name__: f
-    for f in (search_documents, extract_fields, classify_document, move_document, send_report)
+    for f in (search_documents, extract_fields, classify_document, move_document, send_report, answer_from_reports)
 }

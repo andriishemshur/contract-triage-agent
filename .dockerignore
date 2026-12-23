@@ -4,3 +4,5 @@
 logs/
 outbox/
 **/__pycache__/
+data/esg/pdfs/
+data/esg/index/

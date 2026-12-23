@@ -4,6 +4,8 @@ import argparse
 import sys
 from typing import Any
 
+import anthropic
+
 from triage.graph import build_graph, run_task
 from triage.registry import RegistryError, SkillRegistry
 
@@ -41,7 +43,15 @@ def main() -> int:
         print(f"Invalid skill library: {e}", file=sys.stderr)
         return 2
 
-    answer = run_task(build_graph(registry), args.task, confirm_in_terminal)
+    try:
+        answer = run_task(build_graph(registry), args.task, confirm_in_terminal)
+    except (TypeError, anthropic.AuthenticationError) as e:
+        # The SDK reports missing credentials as a TypeError; any other TypeError is a bug and must stay visible.
+        if isinstance(e, TypeError) and "authentication" not in str(e):
+            raise
+        print("Anthropic API key is missing or invalid: set ANTHROPIC_API_KEY in .env or in the environment.",
+              file=sys.stderr)
+        return 2
     print(f"\n{answer}")
     return 0
 

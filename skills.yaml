@@ -99,7 +99,7 @@ skills:
           type: string
           description: >
            Email address of the recipient where will be sent report 
-           e.g. namesurname@gmail.com
+           e.g. name@example.com
         subject:
           type: string
           description: >
@@ -114,3 +114,22 @@ skills:
         - recipient
         - subject
         - body
+  - name: answer_from_reports
+    description: >
+      Answer one question about climate and sustainability data from the published 2025 annual
+      reports of SAP, Ørsted, ČEZ, Heidelberg Materials and Erste Group
+      (emissions, energy, targets, carbon pricing). Not for the contracts in the inbox.
+      Name the company in the question. Returns a short answer with [company, page] citations,
+      or found: false if the reports do not contain it. Keep the citations in your reply;
+      if found is false, say that you do not know.
+    tool: answer_from_reports
+    trust_level: read_only
+    requires_confirmation: false
+    args_schema:
+      type: object
+      properties:
+        question:
+          type: string
+          description: Full question in English, e.g. What were SAP's Scope 1 emissions in 2025?
+      required:
+        - question
