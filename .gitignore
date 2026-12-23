@@ -7,3 +7,5 @@ __pycache__/
 logs/
 outbox/
 data/esg/pdfs/
+data/esg/index/
+review.csv

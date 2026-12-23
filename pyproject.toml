@@ -11,7 +11,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest"]
+dev = ["pytest", "rank-bm25", "ruff"]
+rag = ["pypdfium2>=5", "rank-bm25", "chromadb>=1", "sentence-transformers>=5"]
 
 [build-system]
 requires = ["setuptools>=68"]
@@ -19,6 +20,9 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.ruff]
+line-length = 120
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,0 +1,13 @@
+# Settings of the ESG report search. Paths are relative to the working directory.
+# After changing chunking or the embedding model, rebuild: python scripts/build_index.py
+reports: data/esg/reports.yaml
+pdf_dir: data/esg/pdfs
+index_dir: data/esg/index
+embedding_model: intfloat/multilingual-e5-small
+chunk_size: 1000     # characters; e5-small reads at most 512 tokens
+chunk_overlap: 150   # characters
+mode: hybrid         # bm25 | vector | hybrid
+top_k: 5             # chunks kept after fusion
+context: page        # what the LLM reads: chunk = only the hits, page = the whole page of each hit
+candidates: 50       # hits taken from each retriever before fusion
+rrf_k: 60            # RRF constant from the original paper

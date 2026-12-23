@@ -8,7 +8,7 @@ COPY pyproject.toml ./
 COPY src ./src
 RUN pip install --no-cache-dir .
 
-COPY skills.yaml ./
+COPY skills.yaml rag.yaml ./
 COPY data ./data
 
 ENTRYPOINT ["python", "-m", "triage"]
